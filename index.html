@@ -1,0 +1,392 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RouteUA 6 — Premium UI</title><style>
+:root{
+  --bg:#0b1220;
+  --bg-2:#111a2e;
+  --panel:rgba(255,255,255,.78);
+  --panel-2:rgba(255,255,255,.92);
+  --line:rgba(112,132,175,.18);
+  --line-2:rgba(112,132,175,.28);
+  --text:#122033;
+  --text-soft:#61718e;
+  --primary:#3b82f6;
+  --primary-2:#2258da;
+  --primary-soft:#e7f0ff;
+  --success:#16995c;
+  --danger:#cf3349;
+  --shadow:0 18px 40px rgba(7,18,39,.10),0 4px 14px rgba(16,34,74,.08);
+  --shadow-strong:0 22px 70px rgba(6,17,41,.16),0 8px 30px rgba(6,17,41,.12);
+  --radius:22px;
+  --radius-sm:16px;
+}
+*{box-sizing:border-box}
+html{height:100%}
+body{
+  margin:0;
+  min-height:100%;
+  font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(56,189,248,.18), transparent 26%),
+    radial-gradient(circle at top right, rgba(96,165,250,.22), transparent 28%),
+    linear-gradient(180deg, #0b1220 0%, #11192d 22%, #eaf1fb 22%, #edf3fb 100%);
+}
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:28px 28px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.15) 34%,transparent 62%);
+}
+button,input,select,textarea{font:inherit}
+a{color:var(--primary-2);text-decoration:none}
+a:hover{text-decoration:underline}
+header{
+  height:84px;
+  padding:18px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  position:sticky; top:0; z-index:20;
+  backdrop-filter: blur(16px);
+  background:linear-gradient(180deg, rgba(11,18,32,.88), rgba(11,18,32,.70));
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+h1{margin:0;font-size:30px;letter-spacing:-1.3px;line-height:1}
+h1 span{color:#61a4ff}
+header h1{color:#fff}
+header small{
+  display:inline-flex;align-items:center;gap:8px;
+  color:rgba(236,244,255,.88);font-size:13px;
+  padding:10px 14px;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10)
+}
+main{
+  display:grid;
+  grid-template-columns:430px minmax(0,1fr);
+  gap:22px;
+  padding:22px;
+  height:calc(100dvh - 84px);
+}
+aside{
+  min-width:0;
+  overflow:auto;
+  padding-right:6px;
+}
+aside::-webkit-scrollbar{width:10px}
+aside::-webkit-scrollbar-thumb{background:rgba(79,111,173,.28);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+.hero{
+  background:linear-gradient(135deg, rgba(60,130,246,.96), rgba(34,88,218,.92));
+  color:#fff;
+  border-radius:28px;
+  padding:22px 22px 18px;
+  box-shadow:var(--shadow-strong);
+  position:relative;
+  overflow:hidden;
+  margin-bottom:16px;
+}
+.hero::before,.hero::after{
+  content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)
+}
+.hero::before{width:220px;height:220px;right:-80px;top:-100px}
+.hero::after{width:130px;height:130px;right:36px;bottom:-58px}
+.hero-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:700
+}
+.hero h2{margin:10px 0 6px;font-size:28px;line-height:1.05;letter-spacing:-1px;color:#fff}
+.hero p{margin:0;color:rgba(241,246,255,.92);font-size:13px;max-width:44ch}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.hero-stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px 12px 10px}
+.hero-stat strong{display:block;font-size:18px}
+.hero-stat span{font-size:11px;color:rgba(244,248,255,.86)}
+.card,.keypanel,.ocr-panel,.summary{
+  background:var(--panel-2);
+  border:1px solid rgba(255,255,255,.65);
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  backdrop-filter: blur(18px);
+}
+.section-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:18px 0 10px}
+.section-title h2,.summary h2{margin:0;font-size:20px;letter-spacing:-.5px}
+.section-title p,.summary .muted{margin:4px 0 0}
+.muted,small,.hint,.footer{color:var(--text-soft)}
+p{line-height:1.6}
+.keypanel{padding:16px 16px 14px;margin-bottom:16px}
+.keypanel[open]{padding-bottom:16px}
+.keypanel summary{
+  cursor:pointer;list-style:none;font-weight:800;font-size:16px;display:flex;align-items:center;gap:10px;color:var(--text)
+}
+.keypanel summary::-webkit-details-marker{display:none}
+.keypanel summary::before{content:"🔐";font-size:18px}
+.keypanel p{font-size:13px;margin:10px 0 12px}
+.keyrow{display:flex;gap:10px;margin:10px 0 12px}
+input[type=text],input[type=password],select,textarea{
+  width:100%;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:16px;
+  padding:13px 14px;
+  outline:none;
+  color:var(--text);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75);
+  transition:.18s border-color,.18s box-shadow,.18s transform,.18s background;
+}
+textarea{min-height:120px;resize:vertical;line-height:1.55}
+input:hover,select:hover,textarea:hover{border-color:var(--line-2)}
+input:focus,select:focus,textarea:focus{border-color:rgba(59,130,246,.46);box-shadow:0 0 0 4px rgba(59,130,246,.12)}
+input.valid{border-color:rgba(22,153,92,.48);box-shadow:0 0 0 4px rgba(22,153,92,.10)}
+button{
+  cursor:pointer;border:0;border-radius:16px;padding:12px 14px;font-weight:750;
+  background:#edf3ff;color:#203455;
+  transition:transform .16s ease, box-shadow .16s ease, filter .16s ease, background .16s ease, color .16s ease;
+  box-shadow:0 8px 18px rgba(18,32,51,.07)
+}
+button:hover:not(:disabled){transform:translateY(-1px);filter:saturate(1.03)}
+button:active:not(:disabled){transform:translateY(0)}
+button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.primary{
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));
+  color:#fff;
+  box-shadow:0 12px 28px rgba(37,99,235,.28)
+}
+.primary:hover:not(:disabled){filter:brightness(1.03)}
+.wide{width:100%;padding:13px 14px}
+.remove{background:transparent;color:#90a0ba;font-size:20px;padding:8px 0;margin-top:5px;box-shadow:none}
+.remove:hover:not(:disabled){color:#cf3349;background:transparent;transform:none}
+label{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:13px;color:var(--text)}
+input[type=checkbox]{accent-color:var(--primary);transform:translateY(1px)}
+.actions,.route-tools,.ocr-actions,.keyrow{display:flex;gap:10px;flex-wrap:wrap}
+.actions button,.route-tools button,.ocr-actions button{flex:1}
+#stops{display:flex;flex-direction:column;gap:14px}
+.stop{
+  display:grid;grid-template-columns:36px 1fr 28px;gap:12px;align-items:start;
+  background:linear-gradient(180deg,#ffffff,#f9fbff);
+  border:1px solid rgba(127,149,188,.18);
+  border-radius:20px;padding:12px;cursor:grab;
+  box-shadow:0 8px 20px rgba(17,24,39,.05)
+}
+.stop:hover{border-color:rgba(59,130,246,.26);box-shadow:0 12px 26px rgba(17,24,39,.08)}
+.num{
+  width:36px;height:36px;border-radius:14px;display:grid;place-items:center;font-weight:800;
+  color:var(--primary-2);background:linear-gradient(180deg,#ecf4ff,#dfeaff);
+  border:1px solid rgba(59,130,246,.16)
+}
+.field{min-width:0}
+.hint{font-size:12px;margin:6px 0 0;line-height:1.45}
+.error{color:#b42318!important}.ok{color:#168249!important}.warn{color:#af6b00!important}
+.choice{
+  display:block;text-align:left;width:100%;margin-top:8px;
+  background:#f5f8fe;font-weight:500;line-height:1.4;font-size:12px;
+  border:1px solid rgba(127,149,188,.18);box-shadow:none
+}
+.choice:hover{background:#ebf2ff}
+.mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mini button,.search,.manual{font-size:11px;padding:7px 10px;border-radius:12px}
+.search{margin-top:8px}
+.options{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 14px
+}
+.options label{
+  background:var(--panel-2);border:1px solid rgba(127,149,188,.18);border-radius:16px;padding:12px 13px;
+  box-shadow:0 8px 20px rgba(17,24,39,.04)
+}
+.opt-note{font-size:11px;margin:10px 2px 0;color:var(--text-soft);line-height:1.45}
+.status{
+  margin:14px 0 0;padding:14px 15px;border-radius:18px;min-height:50px;
+  background:linear-gradient(180deg,#f9fbff,#f2f7ff);border:1px solid rgba(127,149,188,.18);
+  font-size:13px;line-height:1.55;overflow-wrap:anywhere
+}
+.progress{height:8px;background:#e5edf8;border-radius:999px;overflow:hidden;margin:12px 0 0}.progress div{height:100%;background:linear-gradient(90deg,var(--primary),#6fb4ff);transition:width .2s}.progress[hidden]{display:none}
+.ocr-panel{padding:16px 16px 14px;margin:16px 0}
+.ocr-panel h3{margin:0 0 6px;font-size:18px;letter-spacing:-.4px}
+.ocr-panel p{font-size:13px;margin:6px 0 10px}
+.ocr-panel textarea{background:#fff}
+.ocr-panel canvas{width:100%;max-height:250px;object-fit:contain;border-radius:18px;background:#eef4ff;border:1px solid rgba(127,149,188,.20)}
+.ocr-panel details,.keypanel details{background:#fff;border:1px solid rgba(127,149,188,.16);border-radius:16px;padding:10px 12px;margin-top:10px}
+.ocr-panel details summary{cursor:pointer;font-weight:700}
+.ocr-panel [hidden]{display:none!important}
+.ocr-count{font-size:12px;margin:8px 0 0;color:var(--text-soft)}
+.summary{margin-top:18px;padding:16px 16px 14px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.metric{
+  background:linear-gradient(180deg,#ffffff,#f6f9ff);padding:16px;border-radius:20px;
+  border:1px solid rgba(127,149,188,.16)
+}
+.metric strong{display:block;font-size:28px;letter-spacing:-1.1px;margin-top:4px}
+#legs{display:flex;flex-direction:column;gap:8px}
+.leg{
+  display:flex;align-items:center;gap:12px;cursor:pointer;padding:12px;border-radius:18px;
+  border:1px solid transparent;transition:.16s background,.16s border-color,.16s transform
+}
+.leg:hover,.leg.selected{background:#eef4ff;border-color:rgba(59,130,246,.16)}
+.legchip{display:inline-flex;min-width:52px;justify-content:center;padding:6px 8px;border-radius:12px;font-weight:800;color:#fff;box-shadow:0 10px 20px rgba(17,24,39,.10)}
+.legbody{flex:1;min-width:0}
+.legbody b{display:block;overflow-wrap:anywhere;font-size:13px}
+.legbody small{display:block;margin:3px 0;color:var(--text-soft)}
+.footer{
+  margin:16px 0 30px;padding:14px 16px;border-radius:18px;
+  background:rgba(255,255,255,.58);border:1px solid rgba(127,149,188,.14);font-size:11px;line-height:1.55
+}
+.mapwrap{
+  position:relative;min-width:0;overflow:hidden;border-radius:30px;
+  background:linear-gradient(180deg,#dce7f8,#c8d8f2);
+  box-shadow:var(--shadow-strong);border:1px solid rgba(255,255,255,.6)
+}
+#map{height:100%;width:100%;background:#dfe8f7}
+.cover{
+  position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px;color:#637799;
+  background:radial-gradient(circle at top, rgba(255,255,255,.70), rgba(229,237,248,.92));z-index:1
+}
+.cover[hidden]{display:none}
+.cover strong{font-size:34px;color:#233651;letter-spacing:-1.2px}
+.cover p{max-width:30ch;margin:10px auto 0}
+.maptoolbar{
+  position:absolute;top:18px;left:18px;z-index:3;display:flex;gap:6px;
+  background:rgba(255,255,255,.92);border-radius:18px;padding:6px;box-shadow:0 15px 32px rgba(17,24,39,.16);border:1px solid rgba(255,255,255,.72)
+}
+.maptoolbar button{background:transparent;padding:10px 14px;box-shadow:none;border-radius:13px}
+.maptoolbar button.selected{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;box-shadow:0 10px 20px rgba(37,99,235,.25)}
+.mapnote{
+  position:absolute;z-index:3;top:18px;right:18px;background:rgba(255,255,255,.94);padding:10px 14px;border-radius:16px;
+  box-shadow:0 14px 28px rgba(17,24,39,.14);font-size:12px;font-weight:700;color:#27406a;border:1px solid rgba(255,255,255,.7);pointer-events:none
+}
+.maplegend{
+  position:absolute;bottom:18px;left:18px;z-index:3;background:rgba(255,255,255,.95);padding:12px 16px;border-radius:18px;
+  box-shadow:0 16px 34px rgba(17,24,39,.14);font-size:12px;max-width:min(420px,calc(100% - 36px));border:1px solid rgba(255,255,255,.72)
+}
+.maplegend[hidden]{display:none}
+.pin{background:linear-gradient(180deg,var(--primary),var(--primary-2));color:white;border:3px solid white;border-radius:18px;box-shadow:0 6px 16px rgba(37,99,235,.24);display:grid;place-items:center;font-weight:800;font-size:13px}
+.pinmode{outline:3px solid rgba(59,130,246,.45)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(59,130,246,.24);outline-offset:2px}
+@media (max-width:1100px){
+  main{grid-template-columns:380px minmax(0,1fr)}
+  .hero-stats{grid-template-columns:1fr 1fr 1fr}
+}
+@media (max-width:860px){
+  header{height:auto;position:relative;padding:18px 16px;flex-direction:column;align-items:flex-start}
+  h1{font-size:28px}
+  main{display:flex;flex-direction:column;height:auto;padding:14px;gap:14px}
+  .mapwrap{order:-1;height:46dvh;min-height:340px;border-radius:24px}
+  aside{overflow:visible;padding-right:0}
+  .hero{padding:18px 16px 16px;border-radius:22px}
+  .hero-top{flex-direction:column;align-items:flex-start}
+  .hero h2{font-size:24px}
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .options{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  main{padding:10px}
+  .mapwrap{height:42dvh;min-height:300px}
+  .hero-stats,.metrics{grid-template-columns:1fr}
+  .stop{grid-template-columns:32px 1fr 24px;padding:10px}
+  .num{width:32px;height:32px;border-radius:12px}
+  .actions button,.route-tools button,.ocr-actions button{min-width:100%}
+  .maptoolbar{top:12px;left:12px}
+  .mapnote{top:12px;right:12px}
+  .maplegend{left:12px;right:12px;bottom:12px;max-width:none}
+}
+</style></head><body><header><h1>Route<span>UA</span></h1><small>🇺🇦 Маршруты по всей Украине · Google Maps Edition</small></header><main><aside><section class="hero"><div class="hero-top"><div><div class="badge">✨ Обновлённый интерфейс</div><h2>Красивый планировщик маршрутов</h2><p>Добавляй адреса вручную или с фотографии, строй маршрут, оптимизируй порядок остановок и работай прямо в Telegram Mini App.</p></div><div class="badge">RouteUA 6</div></div><div class="hero-stats"><div class="hero-stat"><strong>2–10</strong><span>адресов в одном маршруте</span></div><div class="hero-stat"><strong>OCR</strong><span>распознавание с фото</span></div><div class="hero-stat"><strong>Google</strong><span>реальные дорожные пути</span></div></div></section><details id="keyPanel" class="keypanel" open><summary>Подключение Google Maps</summary><p>Вставьте бесплатный демо-ключ. <a href="https://developers.google.com/maps/demo-key" target="_blank" rel="noopener noreferrer">Получить ключ</a></p><div class="keyrow"><input id="apiKey" type="password" aria-label="Демо-ключ Google Maps" placeholder="AIza…" autocomplete="off" spellcheck="false"><button id="showKey">Показать</button></div><label><input id="rememberKey" type="checkbox"> Сохранить ключ в этом браузере</label><div class="actions"><button id="connect" class="primary">Подключить</button><button id="forgetKey">Сменить ключ</button></div><div class="hint" id="keyStatus" role="status">Без ключа поиск и карта недоступны.</div></details><div class="section-title"><div><h2>Ваш маршрут</h2><p class="muted">Введите от 2 до 10 адресов по Украине. Уточните каждый адрес перед построением, чтобы маршрут был точным.</p></div><div class="badge" style="color:#1d4ed8;background:#eaf2ff;border-color:#d8e6ff">🚗 Route Builder</div></div><section class="ocr-panel" aria-labelledby="ocrTitle"><h3 id="ocrTitle">📷 Адреса с фотографии</h3><p class="muted">Сфотографируйте список или загрузите фото. Распознавание выполняется на устройстве, а умный фильтр оставляет только строки, похожие на адреса.</p><input type="file" accept="image/*" id="ocrFile" hidden><input type="file" accept="image/*" capture="environment" id="ocrCamera" hidden><div class="ocr-actions"><button id="ocrChoose" type="button">Загрузить фото</button><button id="ocrTake" type="button">Сфотографировать</button></div><div id="ocrPreview" hidden><canvas id="ocrCanvas" aria-label="Фото списка адресов"></canvas><div class="ocr-actions"><button id="ocrRotate" type="button">↻ Повернуть</button><button id="ocrRun" class="primary" type="button">Найти адреса</button></div><label><input id="ocrThorough" type="checkbox" checked> Улучшенное распознавание (дополнительная обработка фото)</label></div><div id="ocrStatus" class="hint" role="status" aria-live="polite">Умный фильтр выделяет адреса. Печатный текст распознаётся лучше рукописного.</div><progress id="ocrProgress" max="100" value="0" style="width:100%;accent-color:#3565ef" hidden></progress><details id="ocrReview"><summary>Проверить / вставить список адресов</summary><p class="muted">Здесь показываются только найденные адреса. Проверьте номера домов и города. Можно исправить строки вручную перед импортом.</p><textarea id="ocrText" spellcheck="false" placeholder="Бровари, бульвар Незалежності, 33&#10;Київ, вулиця Хрещатик, 22" aria-label="Распознанные адреса"></textarea><div id="ocrCount" class="ocr-count"></div><details id="ocrRawPanel" hidden><summary>Исходный текст / пропущенные строки</summary><p class="muted">Если фильтр пропустил нужный адрес, скопируйте его в список выше. Можно изменить исходный текст и снова выделить адреса.</p><textarea id="ocrRaw" aria-label="Весь распознанный текст" spellcheck="false"></textarea><div class="ocr-actions"><button id="ocrFilter" type="button">Выделить только адреса</button></div></details><label>Импорт: <select id="ocrMode"><option value="replace">Заменить список</option><option value="append">Добавить к существующим</option></select></label><div class="ocr-actions"><button id="ocrImport" class="primary" type="button" disabled>Добавить адреса в маршрут</button></div><p class="muted">После импорта подтвердите найденные Google-адреса. Фото не отправляется в Google; туда уходят только поисковые запросы адресов.</p></details></section><section class="card" style="padding:16px 16px 14px"><div id="stops"></div><button id="add" class="wide">＋ Добавить адрес</button><div class="options"><label><input type="checkbox" id="fixed" checked> Фиксировать финиш</label><label><input type="checkbox" id="round"> Вернуться на старт</label></div><div class="actions"><button id="build">По порядку</button><button id="optimize" class="primary">Кратчайший маршрут</button></div><div class="route-tools"><button id="quick">Быстрая оптимизация Google</button><button id="cancel" hidden>Отменить</button></div><div class="opt-note">Кратчайший режим сравнивает дорожные расстояния между точками. Для 10 адресов может потребоваться до 90 запросов.</div><div id="status" class="status" role="status"></div><div id="progress" class="progress" hidden><div></div></div></section><section id="result" class="summary" hidden><h2>Маршрут готов</h2><div class="metrics"><div class="metric"><small>Расстояние</small><strong id="distance"></strong></div><div class="metric"><small>Время в пути</small><strong id="duration"></strong></div></div><div class="hint">Нажмите на участок, чтобы выделить направление движения и понять последовательность проезда.</div><div class="route-tools"><button id="allLegs">Весь маршрут</button></div><div id="legs"></div><div class="actions"><button id="copy">Копировать адреса</button><button id="reverse">Обратный маршрут</button></div></section><div class="footer">Карта, адреса и маршруты: Google Maps Platform. Демо-ключ предназначен для тестирования; лимит — 100 запросов в день на поддерживаемый API. Поиск выполняется по кнопке. Кратчайший режим сравнивает варианты дорог Google и оптимизирует порядок остановок; не гарантирует глобально кратчайшую дорогу. Время показывается без учёта пробок; актуальные ограничения движения могут отсутствовать. <a href="https://www.google.com/intl/ru/policies/privacy/" target="_blank" rel="noopener">Конфиденциальность Google</a> · <a href="https://maps.google.com/help/terms_maps/" target="_blank" rel="noopener">Условия Google Maps</a>.</div></aside><div class="mapwrap"><div id="map"></div><div id="mapCover" class="cover"><div><strong>Google Maps</strong><p>Подключите демо-ключ в панели маршрута, чтобы открыть карту, поиск и построение маршрутов.</p></div></div><div class="maptoolbar"><button id="street" class="selected" disabled>Карта</button><button id="satellite" disabled>Спутник</button></div><div class="mapnote">🇺🇦 Вся Украина</div><div id="legend" class="maplegend" hidden>Цветные участки · стрелки показывают направление движения</div></div></main><script>
+'use strict';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let stops=[],map,Place,Route,markers=[],lines=[],info,ready=false,loading=false,busy=false,rev=0,activeRoute=null, Suggestion, SessionToken, pinTarget=null, drawnLegs=[], selectedLeg=-1, currentKey="";
+try{let old=JSON.parse(localStorage.getItem('routeua-google-inputs')||localStorage.getItem('routeua-stops')||'[]');if(Array.isArray(old))stops=old.slice(0,10).map(s=>({q:typeof s==='string'?s:String(s.q||'')}));}catch{};while(stops.length<2)stops.push({q:''});
+function save(){try{localStorage.setItem('routeua-google-inputs',JSON.stringify(stops.map(s=>s.q)))}catch{}}
+function status(s,error=false){$('status').textContent=s;$('status').className='status'+(error?' error':'')}
+function clearLines(){lines.forEach(l=>l.setMap(null));lines=[];drawnLegs=[];selectedLeg=-1;$("legend").hidden=true}
+function invalidate(){if(pinTarget){pinTarget=null;map?.setOptions({draggableCursor:null});$('map').classList.remove('pinmode')}rev++;activeRoute=null;$('result').hidden=true;clearLines();save()}
+function controls(){$('build').disabled=$('optimize').disabled=$('quick').disabled=!ready||busy;$('cancel').hidden=!busy;$('street').disabled=$('satellite').disabled=!ready;$('add').disabled=stops.length>=10;$('fixed').disabled=$('round').checked;}
+function describe(e){let s=String(e?.message||e||'Неизвестная ошибка');if(/quota|resource.exhausted|429|over.query.limit/i.test(s))return 'Лимит Google API исчерпан. Попробуйте на следующий день.';if(/denied|permission|403|blocked|billing|key|unauthorized/i.test(s))return 'Google отклонил запрос. Проверьте демо-ключ, доступность API и ограничения ключа. ('+s+')';return s}
+function showMarkers(fit=false){if(!map)return;markers.forEach(m=>m.setMap(null));markers=[];info?.close();let bounds=new google.maps.LatLngBounds(),n=0;stops.forEach((s,i)=>{if(!s.place)return;let position=s.place.location;bounds.extend(position);n++;let color=i===0?'#15803d':i===stops.length-1&&!$('round').checked?'#b91c1c':'#2458d9';let m=new google.maps.Marker({map,position,icon:{path:google.maps.SymbolPath.CIRCLE,scale:15,fillColor:color,fillOpacity:1,strokeColor:'#ffffff',strokeWeight:3},label:{text:String(i+1),color:'#fff',fontWeight:'bold'},title:(i===0?'Старт: ':i===stops.length-1&&!$('round').checked?'Финиш: ':'')+s.place.formattedAddress,zIndex:100+i});m.addListener('click',()=>{let el=document.createElement('div');el.textContent=`${i+1}. ${s.place.formattedAddress}`;info.setContent(el);info.open({map,anchor:m})});markers.push(m)});if(fit&&n){if(n===1){map.setCenter(bounds.getCenter());map.setZoom(15)}else map.fitBounds(bounds,55)}}
+function render(){let root=$('stops');root.replaceChildren();stops.forEach((s,i)=>{let row=document.createElement('div');row.className='stop';row.draggable=true;row.innerHTML=`<span class="num" title="Перетащить остановку">${i+1}</span><div class="field"><input type="text" placeholder="Улица, дом, населённый пункт" aria-label="Адрес ${i+1}" value="${esc(s.q)}" class="${s.place?'valid':''}"><div class="mini"><button data-move="-1" ${i===0?'disabled':''}>↑</button><button data-move="1" ${i===stops.length-1?'disabled':''}>↓</button><button class="search" ${!ready?'disabled':''}>Найти адрес</button><button class="manual" ${!ready?'disabled':''}>Точка на карте</button></div><div class="hint ${s.place?'ok':''}">${s.place?'✓ '+esc(s.place.formattedAddress):''}</div><div class="choices"></div></div><button class="remove" aria-label="Удалить адрес" ${stops.length<=2?'disabled':''}>×</button>`;
+let input=row.querySelector('input'),hint=row.querySelector('.hint'),choices=row.querySelector('.choices'),btn=row.querySelector('.search');let token=0;row.querySelector('.manual').onclick=()=>{pinTarget=s;status('Нажмите на карте в нужном месте для остановки '+(i+1)+'.');map.setOptions({draggableCursor:'crosshair'});$('map').classList.add('pinmode')};
+input.oninput=()=>{token++;s.q=input.value;s.place=null;input.classList.remove('valid');hint.textContent='';choices.replaceChildren();invalidate();showMarkers()};input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();btn.click()}};
+btn.onclick=async()=>{let q=s.q.trim();if(q.length<3){hint.textContent='Введите минимум 3 символа.';hint.className='hint error';return}let request=++token;btn.disabled=true;choices.replaceChildren();hint.className='hint';hint.textContent='Ищем адрес и похожие варианты по всей Украине…';try{let results=await search(q);if(request!==token||!stops.includes(s)||!row.isConnected)return;if(!results.length){hint.textContent='Адрес не найден. Попробуйте украинское название или укажите точку на карте.';hint.className='hint error';return}hint.textContent=results.length>1?`Найдено ${results.length} вариантов. Выберите точный адрес:`:'Подтвердите найденный адрес:';hint.className='hint'+(results.length>1?' warn':'');for(let p of results){let b=document.createElement('button');b.className='choice';b.textContent=p.formattedAddress;let note=document.createElement('small');note.textContent=p.note||'Проверьте город и номер дома';b.append(note);b.onclick=async()=>{b.disabled=true;try{let resolved=p;if(p.prediction){let place=p.prediction.toPlace();await place.fetchFields({fields:['id','formattedAddress','location','addressComponents']});if(!place.location)throw Error('Google не вернул координаты.');resolved={id:place.id,location:place.location,formattedAddress:place.formattedAddress,note:exactHouse(place.addressComponents,q)?'':'Номер дома не подтверждён'};}if(request!==token||!row.isConnected)return;if(!resolved.location)throw Error('Нет координат.');if(resolved.note?.includes('не подтверждён')&&!confirm('Google не подтвердил точный номер дома. Использовать эту приблизительную точку?'))return;s.place=resolved;s.q=resolved.formattedAddress;invalidate();render();showMarkers(true);status('')}catch(e){hint.textContent=describe(e);hint.className='hint error'}finally{b.disabled=false}};choices.append(b)}}catch(e){if(request===token&&row.isConnected){hint.textContent=describe(e);hint.className='hint error'}}finally{btn.disabled=!ready}};
+row.querySelector('.remove').onclick=()=>{stops.splice(i,1);invalidate();render();showMarkers()};row.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>move(i,i+Number(b.dataset.move)));row.ondragstart=e=>{if(e.target.closest('input,button')){e.preventDefault();return}e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move'};row.ondragover=e=>e.preventDefault();row.ondrop=e=>{e.preventDefault();let raw=e.dataTransfer.getData('text/plain');if(/^\d+$/.test(raw))move(Number(raw),i)};root.append(row)});controls();save()}
+function move(i,j){if(i===j||i<0||j<0||i>=stops.length||j>=stops.length)return;let [s]=stops.splice(i,1);stops.splice(j,0,s);invalidate();render();showMarkers()}
+function normalizeAddress(q){let pairs=[[/бровр[ыи]|бровар[ыи]/giu,'Бровари'],[/независимости/giu,'Незалежності'],[/бульвар/giu,'бульвар'],[/улица|ул\./giu,'вулиця'],[/просп\./giu,'проспект'],[/киев/giu,'Київ'],[/харьков/giu,'Харків'],[/львов/giu,'Львів'],[/одесса/giu,'Одеса'],[/днепр/giu,'Дніпро'],[/запорожье/giu,'Запоріжжя'],[/николаев/giu,'Миколаїв'],[/житомир/giu,'Житомир'],[/чернигов/giu,'Чернігів'],[/черновцы/giu,'Чернівці'],[/ровно/giu,'Рівне'],[/винница/giu,'Вінниця'],[/белая церковь/giu,'Біла Церква']];return pairs.reduce((a,[r,v])=>a.replace(r,v),q.trim()).replace(/\s+/g,' ')}
+function hasHouse(c){return !!c?.some(a=>a.types?.includes('street_number'))}
+function inUA(c){return c?.some(a=>a.types?.includes('country')&&a.shortText?.toUpperCase()==='UA')}
+function houseNumber(c){return c?.find(a=>a.types?.includes('street_number'))?.longText||''}
+function wantedNumber(q){return q.match(/(?:^|\s|,)(\d{1,4}[а-яa-z]?(?:[/-]\d+[а-яa-z]?)?)(?=\s|,|$)/iu)?.[1]||''}
+function exactHouse(c,q){let n=wantedNumber(q);return hasHouse(c)&&(!n||houseNumber(c).toLowerCase()===n.toLowerCase())}
+async function geocode(q){let url='https://geocode.googleapis.com/v4/geocode/address/'+encodeURIComponent(q+', Україна')+'?'+new URLSearchParams({languageCode:'uk',regionCode:'UA'});let r=await fetch(url,{headers:{'X-Goog-Api-Key':currentKey,'X-Goog-FieldMask':'results.placeId,results.location,results.formattedAddress,results.addressComponents,results.granularity'}});let data=await r.json();if(!r.ok)throw Error(data.error?.message||'Geocoding HTTP '+r.status);return (data.results||[]).filter(p=>p.location&&p.formattedAddress&&inUA(p.addressComponents)).map(p=>({id:p.placeId,formattedAddress:p.formattedAddress,location:{lat:p.location.latitude,lng:p.location.longitude},note:exactHouse(p.addressComponents,q)&&['ROOFTOP','RANGE_INTERPOLATED'].includes(p.granularity)?'Номер дома найден · Google Geocoding':'Точный номер дома не подтверждён',exact:exactHouse(p.addressComponents,q)&&['ROOFTOP','RANGE_INTERPOLATED'].includes(p.granularity)}))}
+async function predictions(q){if(!Suggestion)return [];let {suggestions}=await Suggestion.fetchAutocompleteSuggestions({input:q,includedRegionCodes:['ua'],language:'uk',region:'ua',...(SessionToken?{sessionToken:new SessionToken()}: {})});return (suggestions||[]).map(x=>x.placePrediction).filter(Boolean).map(p=>({id:p.placeId,formattedAddress:p.text.toString(),prediction:p,note:'Вариант Google Maps · подтвердите адрес'}))}
+async function textSearch(q){let {places}=await Place.searchByText({textQuery:q+', Україна',fields:['id','formattedAddress','location','addressComponents'],language:'uk',region:'ua',maxResultCount:20});return (places||[]).filter(p=>p.location&&p.formattedAddress&&inUA(p.addressComponents)).map(p=>({id:p.id,location:p.location,formattedAddress:p.formattedAddress,exact:exactHouse(p.addressComponents,q),note:exactHouse(p.addressComponents,q)?'Точный номер дома · Google Places':'Точный номер дома не подтверждён'}))}
+async function search(q){if(!ready)throw Error('Сначала подключите Google Maps.');let normalized=normalizeAddress(q), results=[],errors=[];let jobs=await Promise.allSettled([geocode(normalized),predictions(normalized)]);for(let j of jobs){if(j.status==='fulfilled')results.push(...j.value);else errors.push(j.reason)}if(!results.some(x=>x.exact)&&normalized!==q){try{results.push(...await geocode(q))}catch(e){errors.push(e)}}if(!results.length){try{results.push(...await textSearch(normalized))}catch(e){errors.push(e)}}if(!results.length&&errors.length)throw errors[0];let seen=new Set();return results.sort((a,b)=>Number(!!b.exact)-Number(!!a.exact)).filter(p=>{let key=p.id||p.formattedAddress;if(seen.has(key))return false;seen.add(key);return true}).slice(0,15)}
+function loadSDK(key){return new Promise((resolve,reject)=>{let settled=false;const finish=e=>{if(settled)return;settled=true;clearTimeout(timer);delete window.routeuaGoogleReady;e?reject(e):resolve()};window.routeuaGoogleReady=()=>finish();window.gm_authFailure=()=>{finish(Error('Google отклонил API-ключ.'));ready=false;controls();render();$('keyStatus').textContent='Ошибка авторизации. Проверьте ключ и перезагрузите страницу.';$('mapCover').hidden=false;$('mapCover').textContent='Google Maps: ошибка авторизации.'};let timer=setTimeout(()=>finish(Error('Google Maps не ответил. Проверьте интернет.')),25000);let script=document.createElement('script');script.async=true;script.src='https://maps.googleapis.com/maps/api/js?'+new URLSearchParams({key,v:'weekly',loading:'async',callback:'routeuaGoogleReady',language:'uk',region:'UA'});script.onerror=()=>finish(Error('Не удалось загрузить Google Maps.'));document.head.append(script)})}
+async function connect(){if(ready||loading)return;let key=$('apiKey').value.trim();if(!key){$('keyStatus').textContent='Вставьте демо-ключ Google.';return}if(!/^[\w-]{15,}$/.test(key)){$('keyStatus').textContent='Проверьте формат ключа.';return}loading=true;$('connect').disabled=true;$('keyStatus').textContent='Подключаем Google Maps…';try{if($('rememberKey').checked)localStorage.setItem('routeua-google-key',key);else localStorage.removeItem('routeua-google-key')}catch{};try{await loadSDK(key);let [maps,places,routes]=await Promise.all(['maps','places','routes','marker'].map(x=>google.maps.importLibrary(x)));Place=places.Place;Suggestion=places.AutocompleteSuggestion;SessionToken=places.AutocompleteSessionToken;Route=routes.Route;currentKey=key;if(!Place||!Route)throw Error('Необходимые библиотеки Google недоступны.');map=new maps.Map($('map'),{center:{lat:49, lng:31.2},zoom:6,mapTypeControl:false,streetViewControl:false,fullscreenControl:true,gestureHandling:'greedy'});info=new google.maps.InfoWindow();map.addListener('click',e=>{if(!pinTarget||!stops.includes(pinTarget)||!e.latLng)return;let s=pinTarget;pinTarget=null;map.setOptions({draggableCursor:null});$('map').classList.remove('pinmode');let position=e.latLng.toJSON();if(!confirm('Использовать выбранную точку на карте? Точный адрес не проверен.'))return;s.place={location:position,formattedAddress:(s.q.trim()||'Точка на карте')+' (отметка вручную)',note:'Указано вручную'};if(!s.q.trim())s.q=position.lat.toFixed(6)+', '+position.lng.toFixed(6);invalidate();render();showMarkers();status('Точка добавлена вручную.')});ready=true;$('mapCover').hidden=true;$('keyStatus').textContent='Google Maps подключён. Найдите и подтвердите адреса.';$('apiKey').disabled=true;$('rememberKey').disabled=true;$('connect').textContent='Подключено';$('keyPanel').open=false;render();showMarkers(true);status('')}catch(e){ready=false;$('keyStatus').textContent=describe(e)+' Перезагрузите страницу, чтобы повторить подключение.';$('connect').textContent='Перезагрузить';$('connect').disabled=false;$('connect').onclick=()=>location.reload();controls()}finally{loading=false}}
+const fmtDist=d=>Number.isFinite(d)?(d/1000).toLocaleString('ru',{maximumFractionDigits:1})+' км':'—';const fmtTime=t=>{if(!Number.isFinite(t))return '—';let m=Math.round(t/60000),h=Math.floor(m/60);return (h?h+' ч ':'')+m%60+' мин'};
+const colors=['#2458d9','#e06a14','#16845b','#9c38c4','#c53061','#007d91','#9a6b00','#5c54d5','#a04421','#28783b'];
+function waypoint(s){return s.place.id?new Place({id:s.place.id}):s.place.location}
+async function calculate(snapshot,end,round,opt){let start=snapshot[0],last=round?start:snapshot[end],middle=snapshot.filter((s,i)=>i!==0&&(round||i!==end));let optimize=opt&&middle.length>1;let fields=['path','distanceMeters','durationMillis','legs'];if(optimize)fields.push('optimizedIntermediateWaypointIndices');let {routes}=await Route.computeRoutes({origin:waypoint(start),destination:waypoint(last),intermediates:middle.map(s=>({location:waypoint(s)})),travelMode:'DRIVING',routingPreference:'TRAFFIC_UNAWARE',optimizeWaypointOrder:optimize,fields,region:'ua',language:'uk',polylineQuality:'HIGH_QUALITY'});let route=routes?.[0];if(!route?.path?.length)throw Error('Google не нашёл маршрут по дорогам.');let indices=optimize?route.optimizedIntermediateWaypointIndices:middle.map((_,i)=>i);if(!Array.isArray(indices)||indices.length!==middle.length||new Set(indices).size!==middle.length||indices.some(i=>!Number.isInteger(i)||i<0||i>=middle.length))throw Error('Google не вернул корректный порядок остановок.');return {route,visits:[start,...indices.map(i=>middle[i]),last]}}
+function neededPairs(n,fixed,round){let pairs=[];for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(i===j||(!round&&j===0)||(!round&&fixed&&i===n-1))continue;if(!round&&fixed&&n>2&&i===0&&j===n-1)continue;pairs.push([i,j])}return pairs}
+function shortestOrder(edges,n,fixed,round){let size=1<<n,dp=Array.from({length:size},()=>Array(n).fill(Infinity)),prev=Array.from({length:size},()=>Array(n).fill(-1));dp[1][0]=0;for(let mask=1;mask<size;mask+=2)for(let i=0;i<n;i++){if(!Number.isFinite(dp[mask][i]))continue;for(let j=1;j<n;j++){if(mask&(1<<j)||!edges[i][j])continue;let next=mask|(1<<j);if(fixed&&!round&&j===n-1&&next!==size-1)continue;let v=dp[mask][i]+edges[i][j].distanceMeters;if(v<dp[next][j]){dp[next][j]=v;prev[next][j]=i}}}let end=-1,best=Infinity;for(let i=1;i<n;i++){if(fixed&&!round&&i!==n-1)continue;let v=dp[size-1][i]+(round?(edges[i][0]?.distanceMeters??Infinity):0);if(v<best){best=v;end=i}}if(end<0)throw Error('Нет связного автомобильного маршрута через все адреса.');let order=[],mask=size-1;while(end!==-1){order.push(end);let p=prev[mask][end];mask^=1<<end;end=p}order.reverse();if(round)order.push(0);return order}
+async function pairRoute(a,b){let {routes}=await Route.computeRoutes({origin:waypoint(a),destination:waypoint(b),travelMode:'DRIVING',routingPreference:'TRAFFIC_UNAWARE',computeAlternativeRoutes:true,fields:['path','distanceMeters','durationMillis'],region:'ua',language:'uk',polylineQuality:'HIGH_QUALITY'});return (routes||[]).filter(r=>r.path?.length&&Number.isFinite(r.distanceMeters)).sort((a,b)=>a.distanceMeters-b.distanceMeters||a.durationMillis-b.durationMillis)[0]||null}
+function progress(done,total){$('progress').hidden=false;$('progress').firstElementChild.style.width=(100*done/total)+'%'}
+async function shortest(snapshot,fixed,round,version){let n=snapshot.length,pairs=neededPairs(n,fixed,round),edges=Array.from({length:n},()=>Array(n).fill(null)),done=0;let cursor=0,failed=null;async function worker(){while(cursor<pairs.length&&!failed&&rev===version){let [i,j]=pairs[cursor++];try{edges[i][j]=await pairRoute(snapshot[i],snapshot[j])}catch(e){if(/zero.results|no.route|route.not.found/i.test(String(e?.message||e)))edges[i][j]=null;else failed=e}if(rev===version){done++;status(`Сравниваем дороги: ${done} из ${pairs.length}…`);progress(done,pairs.length)}}}await Promise.all(Array.from({length:Math.min(3,pairs.length)},worker));if(rev!==version)return null;if(failed)throw failed;let order=shortestOrder(edges,n,fixed,round),visits=order.map(i=>snapshot[i]),legs=order.slice(1).map((j,i)=>edges[order[i]][j]);return {visits,route:{legs,path:legs.flatMap(x=>x.path),distanceMeters:legs.reduce((t,x)=>t+x.distanceMeters,0),durationMillis:legs.reduce((t,x)=>t+x.durationMillis,0)}}}
+function focusLeg(index){selectedLeg=index;drawnLegs.forEach((g,i)=>{let active=index===-1||i===index;g.line.setOptions({strokeOpacity:active?.96:.13,strokeWeight:active?7:4,zIndex:active?20+i:2,icons:active?g.icons:[]});g.edge.setOptions({strokeOpacity:active?.95:.15,strokeWeight:active?11:6,zIndex:active?10+i:1})});[...$('legs').children].forEach((e,i)=>e.classList.toggle('selected',i===index));let paths=index===-1?drawnLegs.flatMap(g=>g.path):drawnLegs[index]?.path||[];if(paths.length){let bounds=new google.maps.LatLngBounds();paths.forEach(p=>bounds.extend(p));map.fitBounds(bounds,65)}$('legend').textContent=index===-1?'Цветные участки · стрелки показывают направление':'Участок '+(index+1)+' · стрелки по ходу движения'}
+function draw(route,visits,round){let legs=route.legs||[];if(legs.length!==visits.length-1||legs.some(l=>!l.path?.length))throw Error('Google не вернул геометрию отдельных участков. Попробуйте кратчайший режим.');legs.forEach((l,i)=>{let color=colors[i%colors.length],path=l.path,icons=[{icon:{path:google.maps.SymbolPath.FORWARD_CLOSED_ARROW,scale:3,fillColor:'#fff',fillOpacity:1,strokeColor:color,strokeWeight:1.3},offset:'20px',repeat:'65px'}];let edge=new google.maps.Polyline({map,path,strokeColor:'#fff',strokeOpacity:.95,strokeWeight:11,zIndex:10+i,clickable:false});let line=new google.maps.Polyline({map,path,strokeColor:color,strokeOpacity:.96,strokeWeight:7,zIndex:20+i,icons});line.addListener('click',()=>focusLeg(i));lines.push(edge,line);drawnLegs.push({edge,line,icons,path});let el=document.createElement('div');el.className='leg';el.tabIndex=0;el.setAttribute('role','button');let from=i+1,to=round&&i===visits.length-2?1:i+2;el.innerHTML=`<span class="legchip" style="background:${color}">${from} → ${to}</span><div class="legbody"><small>${esc(visits[i].place.formattedAddress)}</small><b>${esc(visits[i+1].place.formattedAddress)}</b><small>${fmtDist(l.distanceMeters)} · ${fmtTime(l.durationMillis)}</small></div>`;el.onclick=()=>focusLeg(i);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();focusLeg(i)}};$('legs').append(el)});$('legend').hidden=false;focusLeg(-1)}
+async function build(mode='ordered'){if(!ready||busy)return;if(stops.some(s=>!s.place)){status('Найдите и подтвердите каждый адрес.',true);return}let snapshot=stops.slice(),round=$('round').checked,fixed=$('fixed').checked;let pairCount=neededPairs(snapshot.length,fixed,round).length;if(mode==='short'&&pairCount>25&&!confirm(`Для точного сравнения потребуется до ${pairCount} запросов маршрута. Демо-ключ имеет суточный лимит. Продолжить?`))return;invalidate();let version=rev;busy=true;controls();status('Строим маршрут Google…');try{let best;if(mode==='short'){best=await shortest(snapshot,fixed,round,version)}else{let ends=mode==='quick'&&!fixed&&!round?snapshot.slice(1).map((_,i)=>i+1):[snapshot.length-1];for(let i=0;i<ends.length;i++){if(rev!==version)return;if(ends.length>1)status(`Сравниваем варианты финиша: ${i+1} из ${ends.length}…`);let c=await calculate(snapshot,ends[i],round,mode==='quick');if(rev!==version)return;if(!best||c.route.distanceMeters<best.route.distanceMeters)best=c}}if(rev!==version||!best)return;let {route,visits}=best;$('legs').replaceChildren();draw(route,visits,round);stops=round?visits.slice(0,-1):visits;render();showMarkers();activeRoute=visits.map(s=>({address:s.place.formattedAddress,id:s.place.id}));$('distance').textContent=fmtDist(route.distanceMeters);$('duration').textContent=fmtTime(route.durationMillis);$('result').hidden=false;status(mode==='short'?'Минимальное расстояние среди полученных вариантов дорог Google.':mode==='quick'?'Быстрая оптимизация Google; порядок приблизительный.':'Маршрут по заданному порядку.')}catch(e){if(rev===version){clearLines();status('Не удалось построить маршрут: '+describe(e),true)}}finally{busy=false;$('progress').hidden=true;controls();if(rev!==version)status('Расчёт остановлен. Постройте маршрут снова.')}}
+$('street').onclick=()=>{if(map){map.setMapTypeId('roadmap');$('street').classList.add('selected');$('satellite').classList.remove('selected')}};$('satellite').onclick=()=>{if(map){map.setMapTypeId('hybrid');$('satellite').classList.add('selected');$('street').classList.remove('selected')}};$('allLegs').onclick=()=>focusLeg(-1);$('cancel').onclick=()=>{invalidate();status('Отменяем расчёт…')};
+$('add').onclick=()=>{if(stops.length<10){stops.push({q:''});invalidate();render();$('stops').lastElementChild.querySelector('input').focus()}};$('build').onclick=()=>build('ordered');$('optimize').onclick=()=>build('short');$('quick').onclick=()=>build('quick');$('round').onchange=()=>{invalidate();controls()};$('fixed').onchange=invalidate;$('reverse').onclick=()=>{if($('round').checked)stops=[stops[0],...stops.slice(1).reverse()];else stops.reverse();invalidate();render();showMarkers();build()};$('copy').onclick=async()=>{if(!activeRoute)return;let text=activeRoute.map((s,i)=>`${i+1}. ${s.address}`).join('\n');try{await navigator.clipboard.writeText(text);status('Адреса скопированы.')}catch{let t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();status(ok?'Адреса скопированы.':'Не удалось скопировать адреса.',!ok)}};
+$('connect').onclick=connect;$('apiKey').onkeydown=e=>{if(e.key==='Enter')connect()};$('showKey').onclick=()=>{let k=$('apiKey');k.type=k.type==='password'?'text':'password';$('showKey').textContent=k.type==='password'?'Показать':'Скрыть'};$('forgetKey').onclick=()=>{try{localStorage.removeItem('routeua-google-key')}catch{};$('apiKey').value='';location.reload()};try{let saved=localStorage.getItem('routeua-google-key');if(saved){$('apiKey').value=saved;$('rememberKey').checked=true}}catch{};render();
+
+
+// Local browser OCR, no recognition API or additional account required.
+let ocrSource=null,ocrAngle=0,ocrBusy=false,ocrLoading=false,ocrLibPromise=null;
+// Import is deliberately separate from extraction: user edits are not filtered again.
+function parseOCRAddresses(text){let seen=new Set();return String(text).normalize('NFC').split(/\r?\n|\f/).map(x=>x.replace(/^\s*(?:[•●▪–—-]\s*|\d{1,2}[.)]\s+)/u,'').replace(/[\t\u00a0 ]+/g,' ').trim()).filter(x=>{let k=x.toLocaleLowerCase('uk').replace(/[.,\s]+/g,' ').trim();if(!k||seen.has(k))return false;seen.add(k);return true})}
+const OCR_STREET=String.raw`(?:вулиця|улица|вул\.?|ул\.?|бульвар|бульв\.?|бул\.?|б-р|проспект|просп\.?|пр-т|провулок|пров\.?|переулок|пер\.?|площа|площадь|пл\.?|набережна|набережная|наб\.?|шосе|шоссе|узвіз|спуск|проїзд|проезд|тупик|алея|аллея|тракт|майдан|мкр\.?|мікрорайон)`;
+const OCR_HOUSE=String.raw`\d{1,4}(?:\s*[-/]\s*\d{1,4})?(?:\s*[а-яіїєґa-z](?![\p{L}]))?`;
+const OCR_HOUSE_PREFIX=String.raw`(?:(?:будинок|буд\.?|дом|д\.?|№)\s*)?`;
+const OCR_CITY=String.raw`(?:(?:м(?:істо)?|г(?:ород)?|с(?:ело)?|смт|селище|пгт)\.?\s+)`;
+const OCR_ADDRESS_LABEL=/(?:адреса(?:\s+(?:доставки|об'єкта|об’єкта|встановлення|точки))?|адрес(?:\s+(?:доставки|объекта|установки|точки))?|місце\s+встановлення|место\s+установки)\s*[:=]\s*/giu;
+const OCR_TAIL=/(?:^|[\s,;|])(?:тел(?:ефон)?\.?|моб\.?|контакт(?:на особа|ное лицо)?|піб|фио|одержувач|отримувач|получатель|замовник|заказчик|сума|сумма|оплата|вартість|стоимость|ціна|цена|коментар|комментарий|примітка|примечание|кв(?:артира)?\.?|офіс|офис|під['’]?їзд|подъезд|поверх|этаж|код|графік|график|години роботи|режим роботи|серійний номер|серийный номер|інвентарний номер|инвентарный номер|номер терміналу|номер терминала|номер заявки|номер заказа|ЄДРПОУ|ЕДРПОУ)\s*(?=[:=\d]|\s|$)/iu;
+const OCR_NOISE=/^(?:\s*(?:№\s*)?\d{1,3}[.)]\s*)?(?:тел(?:ефон)?\.?|моб\.?|контакт\w*|піб|фио|отримувач|получатель|замовник|заказчик|сума|сумма|оплата|ціна|цена|вартість|стоимость|рахунок|счет|накладна|накладная|дата|час|время|коментар|комментарий|примітка|примечание|серійний|серийный|інвентарний|инвентарный|номер|№|ЄДРПОУ|ЕДРПОУ)(?:\s|:|$)/iu;
+// JS \b is ASCII-only, use Unicode boundaries for Cyrillic organization names.
+const OCR_ORG_U=/(?:^|[^\p{L}])(?:ТОВ|ФОП|ПП|ТзОВ|ООО|ИП|ЧП|АТ|ПАТ|магазин|склад|відділення|отделение|термінал|терминал|об['’]єкт|объект)(?=$|[^\p{L}])/iu;
+function ocrClean(s){return s.normalize('NFC').replace(/[\u00a0\u202f]/g,' ').replace(/[‐‑–—]/g,'-').replace(/[‘`ʼ]/g,"'").replace(/^[\s•●▪*-]*(?:\d{1,2}[.)]\s+)?/u,'').replace(/\s+/g,' ').trim()}
+function ocrTrim(s){return s.replace(/^[\s,;:|]+|[\s,;:|.]+$/g,'').trim()}
+function ocrCity(s){s=ocrTrim(s).replace(/^\d{5}\s*,?\s*/,'');if(!s||OCR_ORG_U.test(s)||OCR_NOISE.test(s)||/\d|@|https?:|["«»]/iu.test(s))return '';if(!new RegExp(String.raw`^(?:${OCR_CITY})?[\p{L}][\p{L}'’.-]*(?:\s+[\p{L}][\p{L}'’.-]*){0,4}$`,'iu').test(s))return '';return s}
+function ocrFindStreet(s){return new RegExp(String.raw`(?:^|[^\p{L}\d])(${OCR_STREET})(?=$|[^\p{L}\d])`,'iu').exec(s)}
+function ocrStripTail(s){let t=OCR_TAIL.exec(s);if(t)s=s.slice(0,t.index);return s.replace(/(?:\s|,)+(?:\+?38\s*)?\(?0\d{2}\)?[\s-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}.*$/u,'').replace(/\s+[\w.+-]+@[\w.-]+\.[a-z]{2,}.*$/iu,'').trim()}
+function ocrAddressLine(input,context=''){
+ let s=ocrClean(input); if(!s)return null; let labels=[...s.matchAll(OCR_ADDRESS_LABEL)], explicit=labels.length>0;if(explicit)s=s.slice(labels.at(-1).index+labels.at(-1)[0].length);else if(OCR_NOISE.test(s))return null;
+ s=ocrStripTail(s);if(!s)return null;let sm=ocrFindStreet(s), city='',street='',house='',rest='';
+ const houseEnd=new RegExp(String.raw`(?:^|[\s,])${OCR_HOUSE_PREFIX}(${OCR_HOUSE})(?=$|[\s,;|.])`,'giu');
+ if(sm){let at=sm.index+sm[0].length-sm[1].length, before=ocrTrim(s.slice(0,at)), after=s.slice(at+sm[1].length).trim();
+ // Street name can precede type ("Незалежності, бульвар, 33").
+ let afterName=after.replace(/^[\s,]+/,'');let postType=new RegExp(String.raw`^${OCR_HOUSE_PREFIX}(${OCR_HOUSE})(?=$|[\s,;|.])`,'iu').exec(afterName);
+ if(postType&&before){let b=before.split(',').map(ocrTrim).filter(Boolean);let name=b.pop();if(!name||!ocrCity(name))return null;street=sm[1]+' '+name;city=ocrCity(b.at(-1)||'');house=postType[1];rest=afterName.slice(postType[0].length);}
+ else{let matches=[...after.matchAll(houseEnd)].filter(m=>/[\p{L}]/u.test(after.slice(0,m.index))&&!/^(?:\d{4})\s+(?:року|года|рік|год|лет|років)/iu.test(after.slice(m.index).trim()));let hm=matches[0];if(!hm)return null;let name=ocrTrim(after.slice(0,hm.index));if(!name||name.length>100||OCR_ORG_U.test(name))return null;street=sm[1]+' '+name;house=hm[1];rest=after.slice(hm.index+hm[0].length);let parts=before.split(/[,|;]/).map(ocrTrim).filter(Boolean);city=ocrCity(parts.at(-1)||'');if(!city){let cm=new RegExp(String.raw`${OCR_CITY}([\p{L}][\p{L}'’-]*(?:\s+[\p{L}][\p{L}'’-]*){0,2})$`,'iu').exec(before);if(cm)city=ocrCity(cm[0]);}}
+ }else{
+ // No street marker: accept only structured address-like rows, or explicit address labels.
+ if(OCR_ORG_U.test(s))return null;let parts=s.split(/[,|;]/).map(ocrTrim).filter(Boolean);let m=new RegExp(String.raw`^(.+?)[\s,]+${OCR_HOUSE_PREFIX}(${OCR_HOUSE})$`,'iu');
+ if(parts.length>=3&&new RegExp(String.raw`^${OCR_HOUSE_PREFIX}(${OCR_HOUSE})$`,'iu').test(parts.at(-1))){let a=parts.at(-1).match(new RegExp(String.raw`^${OCR_HOUSE_PREFIX}(${OCR_HOUSE})$`,'iu'));street=ocrCity(parts.at(-2));city=ocrCity(parts.at(-3));house=a[1];if(!city||!street)return null;}
+ else if(parts.length>=2){let a=parts.at(-1).match(m),b=parts[0].match(m);if(a&&ocrCity(a[1])&&ocrCity(parts.at(-2))){street=a[1];house=a[2];city=ocrCity(parts.at(-2));}else if(b&&ocrCity(b[1])&&ocrCity(parts[1])){street=b[1];house=b[2];city=ocrCity(parts[1]);}else return null;}
+ else if(explicit){let a=s.match(m);if(!a||!ocrCity(a[1]))return null;street=a[1];house=a[2];}else return null;
+ }
+ if(!street||!house)return null;let trailing=ocrTrim(rest).split(/[,;|]/).map(ocrTrim).filter(Boolean);if(!city)city=ocrCity(trailing[0]||'');city=city||context;house=house.replace(/\s*([-\/])\s*/g,'$1').replace(/\s+([а-яіїєґa-z])$/iu,'$1');return [city,street,house].filter(Boolean).join(', ');
+}
+function extractOCRAddresses(text){let raw=String(text).split(/\r?\n|\f/), lines=raw.flatMap(line=>line.replace(/\t+/g,', ').split(/;\s*|\s*\|\s*(?=(?:адрес|м\.|г\.|вул\.|ул\.))/iu)).map(ocrClean).filter(Boolean), found=[],context='';
+ for(let i=0;i<lines.length;i++){let line=lines[i];let header=/^(?:місто|город|населений пункт|населённый пункт)\s*:\s*(.+)$/iu.exec(line);if(header){context=ocrCity(header[1]);continue;}let explicitCity=new RegExp(String.raw`^${OCR_CITY}[\p{L}'’.-]+(?:\s+[\p{L}'’.-]+){0,3}$`,'iu');if(explicitCity.test(line)&&!ocrFindStreet(line)){context=ocrCity(line);continue;}
+ let addr=ocrAddressLine(line,context);if(!addr&&ocrFindStreet(line)&&i+1<lines.length&&new RegExp(String.raw`^${OCR_HOUSE_PREFIX}${OCR_HOUSE}(?=$|[\s,])`,'iu').test(lines[i+1])){addr=ocrAddressLine(line+' '+lines[i+1],context);if(addr)i++;}
+ if(!addr&&i+1<lines.length&&/^(?:адреса?|адрес)\s*:?$/iu.test(line)){addr=ocrAddressLine('Адреса: '+lines[i+1],context);if(addr)i++;}
+ if(addr)found.push(addr);}
+ return parseOCRAddresses(found.join('\n'));
+}
+function ocrMessage(msg,error=false){$('ocrStatus').textContent=msg;$('ocrStatus').className='hint'+(error?' error':'')}
+function ocrRefresh(){let n=parseOCRAddresses($('ocrText').value).length;let existing=$('ocrMode').value==='append'?stops.filter(s=>s.q.trim()||s.place).length:0;let over=n+existing>10;$('ocrCount').textContent=`Строк с адресами: ${n}${existing?' · уже есть: '+existing:''}${over?' · максимум 10: удалите лишние строки.':''}`;$('ocrCount').className='ocr-count'+(over?' error':'');$('ocrImport').disabled=ocrBusy||ocrLoading||busy||!n||over;$('ocrRun').disabled=ocrBusy||ocrLoading||!ocrSource;$('ocrRotate').disabled=ocrBusy||ocrLoading||!ocrSource;$('ocrChoose').disabled=$('ocrTake').disabled=$('ocrFilter').disabled=$('ocrThorough').disabled=ocrBusy||ocrLoading;}
+function ocrDraw(){let img=ocrSource;if(!img)return;let c=$('ocrCanvas'),w=img.naturalWidth,h=img.naturalHeight;let ratio=Math.min(1,3200/Math.max(w,h));w=Math.max(1,Math.round(w*ratio));h=Math.max(1,Math.round(h*ratio));let swap=ocrAngle%180!==0;c.width=swap?h:w;c.height=swap?w:h;let ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.translate(c.width/2,c.height/2);ctx.rotate(ocrAngle*Math.PI/180);ctx.drawImage(img,-w/2,-h/2,w,h);$('ocrPreview').hidden=false}
+async function ocrPick(file){if(!file||ocrBusy||ocrLoading)return;if(file.size>30*1024*1024){ocrMessage('Фото слишком большое. Выберите файл до 30 МБ.',true);return}ocrLoading=true;ocrRefresh();let url=URL.createObjectURL(file);try{let img=new Image();img.src=url;await img.decode();if(!img.naturalWidth||!img.naturalHeight)throw Error('Не удалось открыть изображение.');ocrSource=img;ocrAngle=0;ocrDraw();ocrMessage('Фото загружено. При необходимости поверните его, затем нажмите «Распознать».')}catch{ocrMessage('Не удалось открыть фото. Попробуйте JPEG или PNG (HEIC может не поддерживаться).',true)}finally{URL.revokeObjectURL(url);ocrLoading=false;ocrRefresh()}}
+function ocrLoad(){if(window.Tesseract?.createWorker)return Promise.resolve(window.Tesseract);if(ocrLibPromise)return ocrLibPromise;ocrLibPromise=new Promise((resolve,reject)=>{let el=document.createElement('script');let t=setTimeout(()=>{el.remove();reject(Error('Библиотека распознавания не загрузилась. Проверьте интернет.'))},30000);el.src='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js';el.onload=()=>{clearTimeout(t);window.Tesseract?.createWorker?resolve(window.Tesseract):reject(Error('Библиотека недоступна.'))};el.onerror=()=>{clearTimeout(t);el.remove();reject(Error('Не удалось загрузить библиотеку распознавания.'))};document.head.append(el)}).catch(e=>{ocrLibPromise=null;throw e});return ocrLibPromise}
+// Grayscale + percentile contrast stretch. The original remains available for a second pass.
+function ocrEnhance(canvas){let c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;let ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(canvas,0,0);let im=ctx.getImageData(0,0,c.width,c.height),d=im.data,hist=new Uint32Array(256);for(let i=0;i<d.length;i+=4){let v=Math.round(.299*d[i]+.587*d[i+1]+.114*d[i+2]);d[i]=d[i+1]=d[i+2]=v;hist[v]++;}let n=c.width*c.height,lo=0,hi=255,k=0;while(lo<255&&(k+=hist[lo])<n*.015)lo++;k=0;while(hi>0&&(k+=hist[hi])<n*.025)hi--;if(hi-lo>20)for(let i=0;i<d.length;i+=4){let v=Math.max(0,Math.min(255,(d[i]-lo)*255/(hi-lo)));d[i]=d[i+1]=d[i+2]=v;}ctx.putImageData(im,0,0);return c;}
+function ocrApplyFilter(text,confidence){let addresses=extractOCRAddresses(text);$('ocrRaw').value=text;$('ocrRawPanel').hidden=false;$('ocrRawPanel').open=!addresses.length;$('ocrText').value=addresses.join('\n');$('ocrReview').open=true;ocrMessage(addresses.length?`Найдено адресов: ${addresses.length}. Проверьте города и номера домов.`+(Number.isFinite(confidence)&&confidence<75?' Текст распознан неуверенно.':''):'Уверенно выделить адреса не удалось. Исходный текст открыт — перенесите нужные строки вручную.',!addresses.length);ocrRefresh();}
+async function ocrRun(){if(ocrBusy||!ocrSource)return;if($('ocrText').value.trim()&&!confirm('Заменить текст в окне проверки новым результатом распознавания?'))return;ocrBusy=true;ocrRefresh();$('ocrProgress').hidden=false;$('ocrProgress').value=0;ocrMessage('Загружаем модуль и языковые модели…');let worker,pass=0,passes=$('ocrThorough').checked?2:1;try{let lib=await ocrLoad();worker=await lib.createWorker(['ukr','rus','eng'],1,{logger:m=>{if(!ocrBusy)return;if(m.status==='recognizing text'){let p=Math.round((m.progress||0)*100);$('ocrProgress').value=Math.round((pass*100+p)/passes);ocrMessage(`Распознавание ${pass+1}/${passes}: ${p}%`)}else ocrMessage('Подготовка языковых моделей…')}});let candidates=[];for(pass=0;pass<passes;pass++){await worker.setParameters({tessedit_pageseg_mode:pass===0?'3':'11',preserve_interword_spaces:'1'});let source=pass===0?($('ocrThorough').checked?ocrEnhance($('ocrCanvas')):$('ocrCanvas')):$('ocrCanvas');let result=await worker.recognize(source);let text=result.data.text||'',confidence=result.data.confidence||0;let count=extractOCRAddresses(text).length;candidates.push({text,confidence,count,score:Math.min(count,10)*12+confidence*.4});}candidates.sort((a,b)=>b.score-a.score);let best=candidates[0];if(!best.text.trim())throw Error('Текст не найден. Сделайте более чёткое фото.');ocrApplyFilter(best.text,best.confidence);}catch(e){ocrMessage('Не удалось распознать фото: '+(e?.message||e)+'. Можно ввести или вставить список вручную.',true);$('ocrReview').open=true}finally{try{await worker?.terminate()}catch{}ocrBusy=false;$('ocrProgress').hidden=true;ocrRefresh()}}
+$('ocrFilter').onclick=()=>{if($('ocrText').value.trim()&&!confirm('Заменить список адресов результатом фильтра?'))return;ocrApplyFilter($('ocrRaw').value);};
+function ocrImport(){let rows=parseOCRAddresses($('ocrText').value),append=$('ocrMode').value==='append';let base=append?stops.filter(s=>s.q.trim()||s.place):[];if(ocrBusy||ocrLoading||busy||!rows.length||base.length+rows.length>10){ocrRefresh();return}if(!append&&stops.some(s=>s.q.trim()||s.place)&&!confirm('Заменить текущий список адресов?'))return;stops=[...base,...rows.map(q=>({q}))];while(stops.length<2)stops.push({q:''});invalidate();render();showMarkers();$('ocrReview').open=false;ocrMessage(`Импортировано: ${rows.length}. Подтвердите адреса через «Найти адрес».`);status(ready?'Адреса добавлены. Проверьте их в Google Maps.':'Адреса добавлены. Подключите Google Maps для поиска.');ocrRefresh();$('stops').scrollIntoView({block:'nearest',behavior:'smooth'})}
+$('ocrChoose').onclick=()=>$('ocrFile').click();$('ocrTake').onclick=()=>$('ocrCamera').click();for(let id of ['ocrFile','ocrCamera'])$(id).onchange=e=>{let f=e.target.files?.[0];e.target.value='';ocrPick(f)};$('ocrRotate').onclick=()=>{if(ocrSource&&!ocrBusy){ocrAngle=(ocrAngle+90)%360;ocrDraw()}};$('ocrRun').onclick=ocrRun;$('ocrText').oninput=ocrRefresh;$('ocrMode').onchange=ocrRefresh;$('ocrImport').onclick=ocrImport;ocrRefresh();
+
+new MutationObserver(ocrRefresh).observe($('stops'),{childList:true}); $('stops').addEventListener('input',ocrRefresh);
+</script></body></html>
